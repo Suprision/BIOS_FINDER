@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOS Key Finder</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+    <style>
+body {
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(to right, rgb(255, 255, 255), rgb(217, 0, 255));
+    text-align: center;
+    padding: 50px;
+}
+
+        h1 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 60px;
+            color: #333;
+        }
+        input {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            padding: 10px;
+            width: 300px;
+            margin: 10px 0;
+        }
+        button {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #222;
+        }
+        p {
+            font-family: 'Orbitron', sans-serif;
+            
+        }
+    </style>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: linear-gradient(to right, rgb(255, 255, 255), rgb(217, 0, 255));
+            text-align: center;
+            padding: 50px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        h1 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 60px;
+            color: #333;
+            animation: slideDown 0.8s ease-in-out;
+        }
+        
+        input {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            padding: 10px;
+            width: 300px;
+            margin: 10px 0;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        button {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #1a001f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            animation: popUp 0.7s ease-in-out;
+        }
+        
+        button:hover {
+            background-color: #b70e9e;
+        }
+        
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #222;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        p {
+            font-family: 'Orbitron', sans-serif;
+            animation: fadeIn 1.4s ease-in-out;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes popUp {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        </style>
+        
+</head>
+<body>
+    <h1>Enter Device Name</h1>
+    <input type="text" id="deviceInput" placeholder="e.g. Dell XPS 13">
+    <br>
+    <button onclick="findBIOSKey()"><b>Find BIOS Key</b></button>
+    <p id="result"></p>
+    <p>If you have a chromebook, just type <b>"Chromebook"</b> instead of the full device name. Same goes to <b>Surface laptops/tablets</b>, and <b>Android</b> devices.</p>
+    <p>If you have a TV, just type TV in the box</p>
+    <p>If your pc isn't here, you may have to ask <a href="https://gemini.google.com">Gemini</a> or a different AI Chatbot</p>
+    <p>While non-windows PCs/devices don't have BIOS, they have something similar or nothing.</p>
+
+    <script>
+function findBIOSKey() {
+    let device = document.getElementById("deviceInput").value.trim().toLowerCase(); // Normalize input
+    let biosKeys = {
+        "acer": "F2 or DEL",
+        "asus": "F2 or DEL",
+        "dell": "F2 or F12",
+        "hp": "ESC or F10",
+        "lenovo": "F1 or F2",
+        "msi": "DEL or F2",
+        "samsung": "F2",
+        "toshiba": "F2 or ESC",
+        "sony": "F2 or ASSIST",
+        "panasonic": "F2",
+        "gigabyte": "DEL",
+        "evga": "DEL",
+        "packard bell": "F2",
+        "fujitsu": "F2",
+        "medion": "F2",
+        "razer": "DEL",
+        "microsoft": "F2 or DEL",
+        "alienware": "F2 or F12",
+        "gateway": "F1 or F2",
+        "vaio": "F2 or ASSIST",
+        "compaq": "F10",
+        "ibm": "F1",
+        "cyberpower": "DEL",
+        "clevo": "F2",
+        "origin": "F2",
+        "xmg": "DEL",
+        "sager": "F2",
+        "shuttle": "DEL",
+        "hyperpc": "DEL",
+        "eluktronics": "F2",
+        "eurocom": "F2",
+        "chuwi": "ESC or F7",
+        "terralogic": "DEL",
+        "system76": "ESC or F2",
+        "iBUYPOWER": "DEL",
+        "maingear": "DEL",
+        "viewsonic": "DEL",
+        "emachines": "F12",
+        "medion": "F2",
+        "advantech": "DEL",
+        "intel": "F2",
+        "gigabyte aorus": "DEL",
+        "supermicro": "DEL",
+        "biostar": "DEL",
+        "foxconn": "ESC",
+        "ecs": "DEL",
+        "zotac": "DEL",
+        "shuttle": "DEL",
+        "posiflex": "F2",
+        "compal": "F2",
+        "getac": "F2",
+        "digma": "ESC",
+        "teclast": "ESC or F7",
+        "haier": "F2",
+        "cube": "ESC",
+        "voyo": "ESC",
+        "onda": "ESC",
+        "hannspree": "ESC",
+        "medion": "F2",
+        "mecool": "DEL",
+        "beelink": "DEL",
+        "trigkey": "DEL",
+        "terralogic": "DEL",
+        "azulle": "DEL",
+        "minisforum": "DEL",
+        "bluechip": "F2",
+        "mouse computer": "DEL",
+        "i-life": "F2",
+        "jumper": "ESC",
+        "bmax": "ESC",
+        "cherry mobile": "ESC",
+        "kontron": "DEL",
+        "xtreme": "DEL",
+        "roadmap": "DEL",
+        "ipason": "DEL",
+        "t-bao": "DEL",
+        "acepc": "DEL",
+        "fujitsu siemens": "F2",
+        "polywell": "DEL",
+        "inspiron": "F2 or F12",
+        "latitude": "F2",
+        "precision": "F2",
+        "optiplex": "F2",
+        "xps": "F2",
+        "vostro": "F2",
+        "thinkpad": "F1/fn + F1",
+        "thinkstation": "F1",
+        "ideapad": "F2/fn + F2",
+        "thinkcentre": "F1",
+        "yoga": "F2",
+        "legion": "F2",
+        "aspire": "F2",
+        "predator": "F2",
+        "swift": "F2",
+        "thinkbook": "F2/fn + F2",
+        "zenbook": "F2",
+        "travelmate": "F2",
+        "chromebook": "ESC + Refresh + Power",
+        "macbook": "Command + R (for recovery mode)",
+        "iMac": "Command + R (for recovery mode)",
+        "mac mini": "Command + R (for recovery mode)",
+        "mac pro": "Command + R (for recovery mode)",
+        "mac studio": "Command + R (for recovery mode)",
+        "mac": "Command + R (for recovery mode)",
+        "surface": "Volume Up + Power",
+        "surface pro": "Volume Up + Power",
+        "google": "ESC + Refresh + Power",
+        "chromebox": "ESC + Refresh + Power",
+        "chromebit": "ESC + Refresh + Power",
+        "purism": "ESC",
+        "librem": "ESC",
+        "tuxedo": "ESC",
+        "raspberry pi": "Shift + Boot",
+        "odroid": "ESC",
+        "pine64": "ESC",
+        "rockpro64": "ESC",
+        "librem 4": "ESC",
+        "librem 14": "ESC",
+        "Android": "Volume Up + Power/Volume Down + Power",
+        "Android tablet": "Volume Up + Power/Volume Down + Power",
+        "TV": "Hold Power"
+    };
+    
+    let foundKey = "BIOS key not found. Try a common key like ESC, DEL, F2, or F12.";
+    
+    for (let brand in biosKeys) {
+        if (device.includes(brand.toLowerCase())) { // Normalize brand key comparison
+            foundKey = "Most probable BIOS key: " + biosKeys[brand];
+            break;
+        }
+    }
+    
+    document.getElementById("result").innerText = foundKey;
+}
+
+    </script>
+</body>
+</html>
